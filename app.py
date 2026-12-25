@@ -64,8 +64,18 @@ if page == "Class risk list":
     cols = ["student_id", "grade", "gender", "dropout_probability", "risk_tier", "attendance_pct",
             "term1_marks_pct", "top_reasons", "suggested_action"]
     st.dataframe(view[[c for c in cols if c in view.columns]], hide_index=True, width="stretch",
-                 column_config={"dropout_probability": st.column_config.ProgressColumn(
-                     "Dropout probability", min_value=0.0, max_value=1.0, format="%.0f%%")})
+                 column_config={
+                     "student_id": "Student",
+                     "grade": "Class",
+                     "gender": "Gender",
+                     "dropout_probability": st.column_config.ProgressColumn(
+                         "Dropout probability", min_value=0.0, max_value=1.0, format="percent"),
+                     "risk_tier": "Tier",
+                     "attendance_pct": st.column_config.NumberColumn("Attendance %", format="%.0f"),
+                     "term1_marks_pct": st.column_config.NumberColumn("Term 1 marks %", format="%.0f"),
+                     "top_reasons": "Main reasons",
+                     "suggested_action": "First action",
+                 })
     st.download_button("Download action list (CSV)",
                        view.drop(columns=["_reason_keys"]).to_csv(index=False), "action_list.csv")
 
