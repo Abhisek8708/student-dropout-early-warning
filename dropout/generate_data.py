@@ -52,7 +52,7 @@ def make_students(n, seed=42):
                                       labels=["BPL", "Low", "Middle", "High"]).astype(str)
     parent_edu_score = wealth + rng.normal(0, 0.8, n)
     df["parent_education"] = pd.cut(parent_edu_score, [-np.inf, -1.2, -0.2, 0.9, np.inf],
-                                    labels=["None", "Primary", "Secondary", "Graduate"]).astype(str)
+                                    labels=["No schooling", "Primary", "Secondary", "Graduate"]).astype(str)
 
     df["distance_km"] = np.round(np.clip(rng.gamma(1.6, 1.6 + 1.8 * rural + 1.2 * st), 0.2, 25), 1)
     df["has_bicycle_or_transport"] = rng.random(n) < sigmoid(0.6 + 0.8 * wealth - 0.05 * df.distance_km)

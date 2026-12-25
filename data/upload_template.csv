@@ -1,0 +1,4 @@
+student_id,grade,age,gender,area,school_type,family_income_band,parent_education,distance_km,has_bicycle_or_transport,repeated_a_grade,works_for_pay,domestic_work_hours,migrant_family,receives_scholarship,prev_year_marks_pct,attendance_pct,term1_marks_pct,failed_subjects_term1
+S00023,9,15,Boy,Rural,Government,BPL,No schooling,5.2,True,False,True,2.8,False,False,54.2,65.0,39.5,0
+S00031,9,14,Girl,Rural,Government,BPL,No schooling,8.2,False,True,True,3.3,False,True,71.2,74.0,59.2,0
+S00059,10,15,Girl,Rural,Government,Low,No schooling,1.6,False,False,False,2.7,False,False,71.2,75.3,67.7,0
