@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - name: Generate data and train
+        run: |
+          python -m dropout.generate_data
+          python -m dropout.train
+      - name: Check model quality
+        run: |
+          python -c "import json; m = json.load(open('reports/metrics.json')); c = m[m['chosen']]; print(c); assert c['pr_auc'] >= 0.5 and c['recall_top20'] >= 0.7"
+      - run: pytest -q
