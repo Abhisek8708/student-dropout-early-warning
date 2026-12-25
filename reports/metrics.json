@@ -1,0 +1,26 @@
+{
+  "base_rate_test": 0.11,
+  "logistic": {
+    "pr_auc": 0.64,
+    "roc_auc": 0.924,
+    "brier": 0.0598,
+    "recall_top10": 0.583,
+    "recall_top20": 0.801
+  },
+  "boosting": {
+    "pr_auc": 0.623,
+    "roc_auc": 0.912,
+    "brier": 0.0625,
+    "recall_top10": 0.579,
+    "recall_top20": 0.769
+  },
+  "chosen": "logistic",
+  "reason": "logistic regression chosen: within 0.02 PR-AUC of boosting and its reasons are easy to explain to teachers",
+  "tiers": {
+    "high_cut": 0.367,
+    "watch_cut": 0.155,
+    "test_share_high": 0.086,
+    "test_recall_high_or_watch": 0.787,
+    "test_precision_high": 0.663
+  }
+}
