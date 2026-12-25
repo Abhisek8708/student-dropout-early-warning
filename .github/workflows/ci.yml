@@ -22,3 +22,10 @@ jobs:
         run: |
           python -c "import json; m = json.load(open('reports/metrics.json')); c = m[m['chosen']]; print(c); assert c['pr_auc'] >= 0.5 and c['recall_top20'] >= 0.7"
       - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t student-dropout-early-warning .
