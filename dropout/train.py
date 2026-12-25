@@ -121,7 +121,9 @@ def main():
 
     out = Path(args.out)
     out.mkdir(exist_ok=True)
-    joblib.dump({"model": final, "name": chosen, "cuts": cuts}, out / "model.joblib")
+    z = final.named_steps["pre"].transform(X_train)
+    z_mean = np.asarray(z.mean(axis=0)).ravel()
+    joblib.dump({"model": final, "name": chosen, "cuts": cuts, "z_mean": z_mean}, out / "model.joblib")
 
     reports = Path("reports")
     reports.mkdir(exist_ok=True)
